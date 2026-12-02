@@ -6,52 +6,62 @@ let questions = [
     {
         question: "1. ما هو الكوكب الأقرب إلى الشمس؟",
         answer: ["عطارد", "الزهرة", "المريخ", "الأرض"],
-        correct: "عطارد"
+        correct: "عطارد",
+        explanation: "عطارد هو أقرب كوكب إلى الشمس، وهو أول كواكب المجموعة الشمسية."
     },
     {
         question: "2. ما هو الجزء من النبات الذي يمتص الماء من التربة؟",
         answer: ["الورقة", "الجذر", "الزهرة", "الثمرة"],
-        correct: "الجذر"
+        correct: "الجذر",
+        explanation: "الجذر هو الجزء المسؤول عن امتصاص الماء والأملاح المعدنية من التربة."
     },
     {
         question: "3. كم عدد فصول السنة؟",
         answer: ["فصلان", "3 فصول", "4 فصول", "5 فصول"],
-        correct: "4 فصول"
+        correct: "4 فصول",
+        explanation: "تنقسم السنة إلى أربعة فصول، وهي الربيع والصيف والخريف والشتاء."
     },
     {
         question: "4. في أي حالة يكون الماء عندما يتجمد؟",
         answer: ["الغازية", "السائلة", "الصلبة", "البخارية"],
-        correct: "الصلبة"
+        correct: "الصلبة",
+        explanation: "عندما يتجمد الماء تنخفض درجة حرارته ويتحول من الحالة السائلة إلى الحالة الصلبة، مكونًا الثلج."
     },
     {
         question: "5. أي عضو في جسم الإنسان يضخ الدم؟",
         answer: ["المعدة", "القلب", "الرئة", "الكبد"],
-        correct: "القلب"
+        correct: "القلب",
+        explanation: "القلب عضلة تعمل كمضخة، حيث يضخ الدم إلى الرئتين وباقي أجزاء الجسم."
     },
     {
         question: "6. ما هو الحيوان المعروف بسفينة الصحراء؟",
         answer: ["الحصان", "الجمل", "البقرة", "الأرنب"],
-        correct: "الجمل"
+        correct: "الجمل",
+        explanation: "يُلقب الجمل بسفينة الصحراء لقدرته على تحمل ظروف الصحراء والسير لمسافات طويلة."
     },
     {
         question: "7. ما هو الغاز الذي يحتاجه الإنسان ليتنفس؟",
         answer: ["الأكسجين", "ثاني أكسيد الكربون", "النيتروجين", "الهيليوم"],
-        correct: "الأكسجين"
+        correct: "الأكسجين",
+        explanation: "يحتاج جسم الإنسان إلى الأكسجين لإنتاج الطاقة داخل الخلايا، ويحصل عليه عن طريق عملية التنفس."
     },
     {
         question: "8. كم عدد أرجل الحشرة عادةً؟",
         answer: ["4 أرجل", "6 أرجل", "8 أرجل", "10 أرجل"],
-        correct: "6 أرجل"
+        correct: "6 أرجل",
+        explanation: "تتميز الحشرات بامتلاكها ست أرجل، وتتصل جميعها بمنطقة الصدر."
     },
     {
         question: "9. أي عضو يستخدمه الإنسان لحاسة البصر؟",
         answer: ["الأذن", "الأنف", "العين", "اللسان"],
-        correct: "العين"
+        correct: "العين",
+        explanation: "العين هي العضو المسؤول عن حاسة البصر، حيث تستقبل الضوء وتنقل الإشارات إلى المخ لتكوين الصور."
     },
     {
         question: "10. من أين نحصل على الضوء والحرارة بشكل رئيسي على الأرض؟",
         answer: ["القمر", "الشمس", "النجوم", "الغيوم"],
-        correct: "الشمس"
+        correct: "الشمس",
+        explanation: "الشمس هي المصدر الرئيسي للضوء والحرارة على الأرض، وتوفر الطاقة اللازمة لاستمرار الحياة."
     }
 ];
 
@@ -121,6 +131,19 @@ function exam() {
 
         if (useranswer[current] === element) {
             btn.classList.add("selected");
+        }
+
+        // إظهار الإجابات الصحيحة والخاطئة بعد التسليم
+        if (submittedd === true) {
+
+            if (element === questions[current].correct) {
+                btn.classList.add("correct");
+            }
+
+            else if (useranswer[current] === element) {
+                btn.classList.add("wrong");
+            }
+
         }
 
         btn.addEventListener("click", () => {
@@ -221,6 +244,9 @@ function finish() {
     data.append("studentClass", studentClassValue);
     data.append("examName", "امتحان تجريبي");
     data.append("score", finalScore + " من " + questions.length);
+    data.append("questionResults", JSON.stringify(
+    questions.map((item, i) => useranswer[i] === item.correct)
+));
 
     let img = new Image();
 
@@ -271,7 +297,7 @@ function finish() {
 
         <p class="result-message">${message}</p>
     `;
-
+showReview();
 }
 
 // ==============================
@@ -445,6 +471,63 @@ if (darkModeBtn) {
             localStorage.setItem("darkMode", "off");
 
         }
+
+    });
+
+}
+
+
+
+
+function showReview() {
+
+    let review = document.getElementById("review");
+
+    review.innerHTML = "<h2>مراجعة الإجابات</h2>";
+
+    questions.forEach((item, i) => {
+
+        let reviewQuestion = document.createElement("div");
+
+        reviewQuestion.classList.add("question-card");
+
+        reviewQuestion.innerHTML = `
+            <h3>${item.question}</h3>
+        `;
+
+        item.answer.forEach(element => {
+
+            let answer = document.createElement("div");
+
+            answer.innerHTML = element;
+
+            if (element === item.correct) {
+
+                answer.classList.add("correct");
+
+            } else if (useranswer[i] === element) {
+
+                answer.classList.add("wrong");
+
+            }
+
+            reviewQuestion.appendChild(answer);
+
+        });
+
+        let explanation = document.createElement("p");
+
+        explanation.innerHTML = `
+            <strong>التفسير:</strong> ${item.explanation}
+        `;
+
+        reviewQuestion.appendChild(explanation);
+
+        review.appendChild(reviewQuestion);
+
+    });
+
+}
 
     });
 
