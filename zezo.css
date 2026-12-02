@@ -2055,6 +2055,205 @@ html.dark-mode .site-footer {
 }
 
 
+
+
+
+/* =====================================
+   Exam Review - العمدة للأحياء
+===================================== */
+
+#review {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    color: var(--text-color);
+}
+
+/* عنوان المراجعة */
+
+#review > h2 {
+    font-size: 26px;
+    font-weight: 800;
+    padding-bottom: 15px;
+    border-bottom: 3px solid #16a34a;
+    margin-bottom: 5px;
+}
+
+/* كارت السؤال */
+
+#review .question-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+    transition: 0.25s ease;
+}
+
+#review .question-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.09);
+}
+
+/* نص السؤال */
+
+#review .question-card h3 {
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.9;
+    margin: 0 0 20px;
+}
+
+/* الاختيارات */
+
+#review .question-card > div {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 13px 17px;
+    margin-bottom: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--bg-color);
+    color: var(--text-color);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.7;
+    transition: 0.2s ease;
+}
+
+/* الإجابة الصحيحة */
+
+#review .correct {
+    background: #bbf7d0 !important;
+    border: 2px solid #15803d !important;
+    color: #14532d !important;
+    font-weight: 800 !important;
+    box-shadow: 0 3px 10px rgba(21, 128, 61, 0.12);
+}
+
+/* إجابة الطالب الخاطئة */
+
+#review .wrong {
+    background: #fecaca !important;
+    border: 2px solid #dc2626 !important;
+    color: #7f1d1d !important;
+    font-weight: 800 !important;
+    box-shadow: 0 3px 10px rgba(220, 38, 38, 0.12);
+}
+
+/* صندوق الشرح */
+
+#review .question-card p {
+    background: #e0f2fe;
+    border: 1px solid #7dd3fc;
+    border-right: 5px solid #0284c7;
+    border-radius: 12px;
+    padding: 17px;
+    margin: 22px 0 0;
+    color: #0c4a6e;
+    font-size: 15px;
+    line-height: 2;
+}
+
+#review .question-card p strong {
+    color: #075985;
+    font-weight: 800;
+}
+
+/* =====================================
+   Dark Mode
+===================================== */
+
+body.dark-mode #review {
+    color: #f1f5f9;
+}
+
+body.dark-mode #review .question-card {
+    background: #172033;
+    border-color: #334155;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+body.dark-mode #review .question-card h3 {
+    color: #f8fafc;
+}
+
+body.dark-mode #review .question-card > div {
+    background: #202c40;
+    border-color: #475569;
+    color: #f1f5f9;
+}
+
+/* الإجابة الصحيحة - Dark */
+
+body.dark-mode #review .correct {
+    background: #14532d !important;
+    border: 2px solid #4ade80 !important;
+    color: #dcfce7 !important;
+}
+
+/* الإجابة الخاطئة - Dark */
+
+body.dark-mode #review .wrong {
+    background: #7f1d1d !important;
+    border: 2px solid #f87171 !important;
+    color: #fee2e2 !important;
+}
+
+/* الشرح - Dark */
+
+body.dark-mode #review .question-card p {
+    background: #172554;
+    border: 1px solid #3b82f6;
+    border-right: 5px solid #60a5fa;
+    color: #dbeafe;
+}
+
+body.dark-mode #review .question-card p strong {
+    color: #93c5fd;
+}
+
+/* =====================================
+   Mobile
+===================================== */
+
+@media (max-width: 600px) {
+
+    #review {
+        margin-top: 28px;
+        gap: 16px;
+    }
+
+    #review > h2 {
+        font-size: 22px;
+    }
+
+    #review .question-card {
+        padding: 17px;
+        border-radius: 15px;
+    }
+
+    #review .question-card h3 {
+        font-size: 16px;
+        margin-bottom: 16px;
+    }
+
+    #review .question-card > div {
+        padding: 12px;
+        font-size: 14px;
+        min-height: 44px;
+    }
+
+    #review .question-card p {
+        padding: 13px;
+        font-size: 14px;
+        line-height: 1.9;
+    }
+
+}
+
 html.dark-mode body,
 html.dark-mode body * {
     color: rgb(255, 255, 255);
